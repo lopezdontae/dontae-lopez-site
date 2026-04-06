@@ -5,7 +5,12 @@
  * The .jsx extension is kept so Vite's entry point doesn't break.
  */
 
-import * as THREE from 'three';
+import {
+  Camera, CanvasTexture, Color, HalfFloatType, LinearFilter,
+  Mesh, NearestFilter, PlaneGeometry, RGBAFormat, RepeatWrapping,
+  Scene, ShaderMaterial, TextureLoader, Vector2, Vector3, Vector4,
+  WebGLRenderTarget, WebGLRenderer
+} from 'three';
 import './index.css';
 
 // ═══════════════════════════════════════════════
@@ -398,11 +403,11 @@ document.querySelectorAll('.contact-form').forEach(form => {
 // ═══════════════════════════════════════════════
 
 function createFBO(w, h, type) {
-  return new THREE.WebGLRenderTarget(w, h, {
-    minFilter: type || THREE.LinearFilter,
-    magFilter: type || THREE.LinearFilter,
-    format: THREE.RGBAFormat,
-    type: THREE.HalfFloatType,
+  return new WebGLRenderTarget(w, h, {
+    minFilter: type || LinearFilter,
+    magFilter: type || LinearFilter,
+    format: RGBAFormat,
+    type: HalfFloatType,
     depthBuffer: false,
     stencilBuffer: false,
   });
@@ -442,13 +447,13 @@ const fluidVert = `
   }
 `;
 
-const fsQuadGeom = new THREE.PlaneGeometry(2, 2);
-const blitCam = new THREE.Camera();
+const fsQuadGeom = new PlaneGeometry(2, 2);
+const blitCam = new Camera();
 blitCam.position.z = 1;
 
 function blit(renderer, material, target) {
-  const mesh = new THREE.Mesh(fsQuadGeom, material);
-  const scene = new THREE.Scene();
+  const mesh = new Mesh(fsQuadGeom, material);
+  const scene = new Scene();
   scene.add(mesh);
   renderer.setRenderTarget(target || null);
   renderer.render(scene, blitCam);
@@ -456,10 +461,10 @@ function blit(renderer, material, target) {
 }
 
 function makeMat(frag, uniforms, vert) {
-  return new THREE.ShaderMaterial({
+  return new ShaderMaterial({
     vertexShader: vert || fluidVert,
     fragmentShader: frag,
-    uniforms: Object.assign({ texelSize: { value: new THREE.Vector2() } }, uniforms),
+    uniforms: Object.assign({ texelSize: { value: new Vector2() } }, uniforms),
     depthTest: false,
     depthWrite: false,
   });
@@ -538,7 +543,7 @@ function createLogoTexture() {
   ctx.filter = 'blur(5px)';
   ctx.drawImage(tmp, 0, 0);
 
-  const tex = new THREE.CanvasTexture(c);
+  const tex = new CanvasTexture(c);
   tex.needsUpdate = true;
   return tex;
 }
@@ -556,8 +561,8 @@ let velocity, pressure, divergence, curl, dye, uvField;
 function initFluid(renderer) {
   velocity = createDoubleFBO(SIM_W, SIM_H);
   pressure = createDoubleFBO(SIM_W, SIM_H);
-  divergence = createFBO(SIM_W, SIM_H, THREE.NearestFilter);
-  curl = createFBO(SIM_W, SIM_H, THREE.NearestFilter);
+  divergence = createFBO(SIM_W, SIM_H, NearestFilter);
+  curl = createFBO(SIM_W, SIM_H, NearestFilter);
   dye = createDoubleFBO(DYE_W, DYE_H);
   uvField = createDoubleFBO(DYE_W, DYE_H);
 
@@ -596,8 +601,8 @@ const splatMat = makeMat(`
   }
 `, {
   uTarget: { value: null }, aspectRatio: { value: 1.0 },
-  color: { value: new THREE.Vector3() },
-  point: { value: new THREE.Vector2() }, prevPoint: { value: new THREE.Vector2() },
+  color: { value: new Vector3() },
+  point: { value: new Vector2() }, prevPoint: { value: new Vector2() },
   radius: { value: 0.0 }, isDye: { value: false },
 });
 
@@ -716,8 +721,8 @@ const uvMat = makeMat(`
   }
 `, { dtRatio: { value: 1.0 }, tDiffuse: { value: null }, tVel: { value: null } });
 
-const simTexel = new THREE.Vector2(1 / SIM_W, 1 / SIM_H);
-const dyeTexel = new THREE.Vector2(1 / DYE_W, 1 / DYE_H);
+const simTexel = new Vector2(1 / SIM_W, 1 / SIM_H);
+const dyeTexel = new Vector2(1 / DYE_W, 1 / DYE_H);
 
 function splatFluid(renderer, x, y, dx, dy) {
   const aspect = window.innerWidth / window.innerHeight;
@@ -994,23 +999,23 @@ const compositeShader = `
 // ═══════════════════════════════════════════════
 
 const container = document.getElementById('webgl');
-const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false });
+const renderer = new WebGLRenderer({ antialias: false, alpha: false });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.autoClear = false;
 container.appendChild(renderer.domElement);
 
-const scene = new THREE.Scene();
-const camera = new THREE.Camera();
+const scene = new Scene();
+const camera = new Camera();
 camera.position.z = 1;
 
 // Load textures
-const loader = new THREE.TextureLoader();
+const loader = new TextureLoader();
 const bgTexture = loader.load('/images/bg4.png', (tex) => {
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.minFilter = THREE.LinearFilter;
-  tex.magFilter = THREE.LinearFilter;
+  tex.wrapS = RepeatWrapping;
+  tex.wrapT = RepeatWrapping;
+  tex.minFilter = LinearFilter;
+  tex.magFilter = LinearFilter;
 });
 
 const logoTexture = createLogoTexture();
@@ -1022,34 +1027,34 @@ initFluid(renderer);
 const noiseType = [0, 1, 2, 3][Math.floor(Math.random() * 4)];
 
 // Composite material
-const mainMat = new THREE.ShaderMaterial({
+const mainMat = new ShaderMaterial({
   extensions: { derivatives: true },
   vertexShader: fsTriVert,
   fragmentShader: compositeShader,
   uniforms: {
     tBg: { value: bgTexture },
     tLogo: { value: logoTexture },
-    uColorBg: { value: new THREE.Color('#000000') },
-    uColorLogo: { value: new THREE.Color('#ffffff') },
+    uColorBg: { value: new Color('#000000') },
+    uColorLogo: { value: new Color('#ffffff') },
     uNoise: { value: noiseType },
     uDye: { value: null },
     uVel: { value: null },
     uUV: { value: null },
-    uNoise1Opts: { value: new THREE.Vector2(1.25, 0.25) },
-    uNoise2Opts: { value: new THREE.Vector2(2.0, 0.8) },
-    uNoise3Opts: { value: new THREE.Vector3(5.0, 2.0, 3.8) },
-    uNoise4Opts: { value: new THREE.Vector4(-3.8, -2.0, -3.9, -2.5) },
+    uNoise1Opts: { value: new Vector2(1.25, 0.25) },
+    uNoise2Opts: { value: new Vector2(2.0, 0.8) },
+    uNoise3Opts: { value: new Vector3(5.0, 2.0, 3.8) },
+    uNoise4Opts: { value: new Vector4(-3.8, -2.0, -3.9, -2.5) },
     uGlobalShape: { value: 0.0 },
     uGlobalOpen: { value: 0.0 },
     uNoiseMultiplier: { value: 0.0 },
     uLogoAnimation: { value: 0.0 },
-    resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+    resolution: { value: new Vector2(window.innerWidth, window.innerHeight) },
     time: { value: 0 },
   },
   depthTest: false, depthWrite: false, transparent: false,
 });
 
-scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mainMat));
+scene.add(new Mesh(new PlaneGeometry(2, 2), mainMat));
 
 
 // ═══════════════════════════════════════════════
