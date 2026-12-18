@@ -1,0 +1,70 @@
+:root {
+  --ink: #111;
+  --muted: #6b6b6b;
+  --rule: #e6e6e6;
+  --accent: #8db4f0;
+  --paper: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 3.5rem 1.25rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  font-size: 1.1875rem;
+  line-height: 1.65;
+}
+
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: #000; text-decoration-color: var(--ink); }
+
+header.site, footer.site, time, .archive, .empty, .more {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+header.site { margin-bottom: 3.5rem; }
+header.site .name { font-size: 1.05rem; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+header.site nav { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.85rem; }
+header.site nav a, footer.site a { color: var(--muted); text-decoration: none; }
+header.site nav a:hover, footer.site a:hover { color: var(--ink); }
+
+article h1, main > h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.35rem;
+}
+article h1 a { text-decoration: none; }
+article h1 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+
+time { display: block; color: var(--muted); font-size: 0.8rem; margin-bottom: 1.5rem; }
+
+.body p, .body ul, .body ol, .body blockquote { margin: 0 0 1.2rem; }
+.body h2 { font-size: 1.3rem; margin: 2.2rem 0 0.8rem; }
+.body h3 { font-size: 1.1rem; margin: 1.8rem 0 0.6rem; }
+.body blockquote { border-left: 2px solid var(--accent); padding-left: 1rem; color: #333; }
+.body img { max-width: 100%; height: auto; }
+.body code { font-size: 0.9em; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 3.5rem 0; }
+
+.archive { list-style: none; padding: 0; margin: 1.5rem 0 0; font-size: 1rem; }
+.archive li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--rule); }
+.archive time { display: inline; margin: 0; white-space: nowrap; }
+
+.empty, .more { color: var(--muted); font-size: 0.95rem; }
+
+footer.site { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; font-size: 0.85rem; }
+
+@media (max-width: 600px) {
+  body { padding-top: 2rem; font-size: 1.0625rem; }
+  header.site { margin-bottom: 2.5rem; }
+  article h1, main > h1 { font-size: 1.5rem; }
+}
