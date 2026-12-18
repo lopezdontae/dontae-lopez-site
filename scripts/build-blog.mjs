@@ -113,11 +113,32 @@ const personSchema = {
   '@type': 'Person',
   '@id': `${SITE}/#person`,
   name: NAME,
+  alternateName: ['Dontae X.Y. Lopez', 'Dontae López'],
   url: SITE,
   image: `${SITE}/og-image.png`,
   jobTitle: 'Founder and CEO',
   worksFor: { '@type': 'Organization', name: 'Threeum', url: 'https://threeum.com' },
-  sameAs: LINKS.filter(([label]) => label !== 'Threeum').map(([, href]) => href),
+  // For search engines only; these are not shown on the page.
+  sameAs: [
+    'https://www.wikidata.org/wiki/Q141737198',
+    ...LINKS.filter(([label]) => label !== 'Threeum').map(([, href]) => href),
+    'https://www.youtube.com/@taysonlyfun',
+    'https://www.instagram.com/lopezdontae/',
+    'https://www.threads.com/@lopezdontae',
+    'https://www.tiktok.com/@lopezdontae',
+    'https://bsky.app/profile/lopezdontae.bsky.social',
+    'https://www.snapchat.com/add/lopezdontae',
+    'https://www.reddit.com/user/lopezdontae/',
+    'https://www.indiehackers.com/lopezdontae',
+  ],
+  subjectOf: [{
+    '@type': 'Article',
+    headline: 'Before Building Companies, Dontae Lopez Spent Years Deciding Which Ones Were Worth Backing',
+    url: 'https://nyweekly.com/business/before-building-companies-dontae-lopez-spent-years-deciding-which-ones-were-worth-backing/',
+    datePublished: '2026-07-24',
+    publisher: { '@type': 'Organization', name: 'New York Weekly', url: 'https://nyweekly.com' },
+    about: { '@id': `${SITE}/#person` },
+  }],
 };
 
 async function write(path, content) {
