@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Dontae Lopez</title>
+<link href="https://dontaelopez.com/"/>
+<link rel="self" href="https://dontaelopez.com/posts.atom"/>
+<id>https://dontaelopez.com/</id>
+<updated>2026-12-18T12:00:00Z</updated>
+<author><name>Dontae Lopez</name></author>
+<entry>
+<title>Hello</title>
+<link href="https://dontaelopez.com/hello/"/>
+<id>https://dontaelopez.com/hello/</id>
+<updated>2026-12-18T12:00:00Z</updated>
+<content type="html">&lt;p&gt;This is my new home on the internet. It is just a blog now: what I am building, what I am learning, and what I think is worth saying out loud.&lt;/p&gt;
+&lt;p&gt;More soon.&lt;/p&gt;
+</content>
+</entry>
+</feed>
