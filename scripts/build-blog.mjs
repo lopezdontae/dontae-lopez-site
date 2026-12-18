@@ -20,7 +20,7 @@ const LINKS = [
   ['Threeum', 'https://threeum.com'],
   ['X', 'https://x.com/lopezdontae'],
   ['LinkedIn', 'https://www.linkedin.com/in/dontaelopez/'],
-  ['Substack', 'https://lopezdontae.substack.com'],
+  ['Facebook', 'https://www.facebook.com/lopezdontae'],
   ['YouTube', 'https://www.youtube.com/@lopezdontae'],
 ];
 
