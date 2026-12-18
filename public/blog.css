@@ -29,6 +29,8 @@ header.site, footer.site, time, .archive, .empty, .more {
 }
 
 header.site { margin-bottom: 3.5rem; }
+header.site .name { display: inline-flex; align-items: center; gap: 0.55rem; }
+header.site .name img { display: block; }
 header.site .name { font-size: 1.05rem; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
 header.site nav { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-size: 0.85rem; }
 header.site nav a, footer.site a { color: var(--muted); text-decoration: none; }

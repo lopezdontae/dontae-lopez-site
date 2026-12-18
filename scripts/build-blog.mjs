@@ -72,6 +72,8 @@ function layout({ title, description, url, body, type = 'website', extraHead = '
 <meta property="og:title" content="${escapeHtml(title || NAME)}">
 <meta property="og:description" content="${escapeHtml(description)}">
 <meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:site_name" content="${NAME}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@lopezdontae">
@@ -85,7 +87,7 @@ function layout({ title, description, url, body, type = 'website', extraHead = '
 ${extraHead}</head>
 <body>
 <header class="site">
-<a class="name" href="/">${NAME}</a>
+<a class="name" href="/"><img src="/logo.svg" alt="" width="24" height="24">${NAME}</a>
 <nav>${LINKS.map(([label, href]) => `<a href="${href}">${label}</a>`).join('\n')}</nav>
 </header>
 <main>
