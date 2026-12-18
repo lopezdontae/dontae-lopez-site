@@ -155,8 +155,10 @@ await cp('public', OUT, { recursive: true });
 
 const files = (await readdir('posts')).filter(f => f.endsWith('.md'));
 const posts = (await Promise.all(files.map(async f => parsePost(f, await readFile(join('posts', f), 'utf8')))))
-  .filter(p => !p.draft)
-  .sort((a, b) => b.date.localeCompare(a.date));
+  // SHOW_DRAFTS=1 npm run build includes drafts, for a local preview only.
+  .filter(p => !p.draft || process.env.SHOW_DRAFTS === '1')
+  // Newest first. An optional "time: HH:MM" orders posts that share a date.
+  .sort((a, b) => `${b.date} ${b.time || '00:00'}`.localeCompare(`${a.date} ${a.time || '00:00'}`));
 
 const slugs = new Set();
 for (const p of posts) {
